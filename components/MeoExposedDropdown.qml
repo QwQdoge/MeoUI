@@ -240,7 +240,7 @@ Control {
         height: textField.containerHeight
         radius: textField.containerRadius
         internalPointerTrackingEnabled: false
-        hovered: dropdownHover.hovered
+        hovered: dropdownPointer.containsMouse
         focused: control.visualFocus
         color: control.isError ? MeoTheme.error : MeoTheme.onSurface
     }
@@ -258,30 +258,25 @@ Control {
         strokeColor: control.isError ? MeoTheme.error : MeoTheme.primary
     }
 
-    HoverHandler {
-        id: dropdownHover
-        parent: textField
+    MouseArea {
+        id: dropdownPointer
+        parent: control
         enabled: control.enabled
+        anchors.left: textField.left
+        anchors.right: textField.right
+        anchors.top: textField.top
+        height: textField.containerHeight
+        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-    }
-
-    TapHandler {
-        id: dropdownTap
-        parent: textField
-        enabled: control.enabled
         acceptedButtons: Qt.LeftButton
-        gesturePolicy: TapHandler.ReleaseWithinBounds
-        onPressedChanged: {
-            if (pressed) {
-                const mapped = exposedStateLayer.mapFromItem(
-                    dropdownTap.parent,
-                    dropdownTap.point.position.x, dropdownTap.point.position.y)
-                exposedStateLayer.trigger(mapped.x, mapped.y)
-            } else {
-                exposedStateLayer.releaseRipple()
-            }
+        onPressed: function(mouse) {
+            const mapped = exposedStateLayer.mapFromItem(
+                dropdownPointer, mouse.x, mouse.y)
+            exposedStateLayer.trigger(mapped.x, mapped.y)
         }
-        onTapped: {
+        onReleased: exposedStateLayer.releaseRipple()
+        onCanceled: exposedStateLayer.releaseRipple()
+        onClicked: {
             control.forceActiveFocus(Qt.MouseFocusReason)
             control.toggleMenu()
         }

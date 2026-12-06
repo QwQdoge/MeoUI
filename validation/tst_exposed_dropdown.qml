@@ -10,6 +10,7 @@ Item {
     Components.MeoExposedDropdown {
         id: dropdown
         width: 280
+        height: implicitHeight
         label: "Environment"
         model: ["Development", "Staging", "Production"]
     }
@@ -142,8 +143,15 @@ Item {
             compare(Math.round(stateLayer.rippleOriginX), Math.round(expected.x))
             compare(Math.round(stateLayer.rippleOriginY), Math.round(expected.y))
             mouseRelease(dropdown, x, y, Qt.LeftButton)
-            if (dropdown.opened)
-                dropdown.toggleMenu()
+            tryCompare(dropdown, "opened", true, 500)
+            const list = findChild(dropdown, "exposedDropdownOptions")
+            verify(list !== null)
+            tryVerify(() => list.itemAtIndex(1) !== null)
+            mouseClick(list.itemAtIndex(1))
+            tryCompare(dropdown, "opened", false, 500)
+            compare(dropdown.currentIndex, 1)
+            compare(dropdown.text, "Staging")
+            compare(selectedSpy.count, 1)
         }
     }
 }
