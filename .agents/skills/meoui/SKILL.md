@@ -13,7 +13,7 @@ Priority order:
 
 1. Explicit user request.
 2. The current project's live MeoUI implementation and its local architecture.
-3. The verified shared reference under `$MEOUI_DESIGN_SYSTEM_DIR` when that variable is configured; otherwise use this repository's generated `docs/design-system/` reference.
+3. The verified shared reference under `$MEOUI_DESIGN_SYSTEM_DIR` when that variable is configured; otherwise use this repository's `docs/design/` specification.
 4. Existing reference screenshots and accepted visual evidence.
 5. `$impeccable` principles.
 6. Agent preference.

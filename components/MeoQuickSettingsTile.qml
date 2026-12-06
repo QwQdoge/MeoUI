@@ -243,7 +243,9 @@ Control {
             anchors.verticalCenter: parent.verticalCenter
             height: control.visualHeight
             anchors.leftMargin: MeoTheme.space16
-            anchors.rightMargin: MeoTheme.space8
+            anchors.rightMargin: (control.detailsEnabled && !control.editMode)
+                                 ? 48 * MeoTheme.globalScale
+                                 : MeoTheme.space8
             spacing: MeoTheme.space12
 
             MeoIcon {
@@ -288,7 +290,9 @@ Control {
             anchors.verticalCenter: parent.verticalCenter
             height: control.visualHeight
             anchors.leftMargin: MeoTheme.space12
-            anchors.rightMargin: MeoTheme.space12
+            anchors.rightMargin: (control.detailsEnabled && !control.editMode)
+                                 ? 56 * MeoTheme.globalScale
+                                 : MeoTheme.space12
             spacing: MeoTheme.space12
 
             Rectangle {

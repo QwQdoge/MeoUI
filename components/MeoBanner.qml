@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import MeoUI
 
 Control {
@@ -56,31 +57,32 @@ Control {
         }
     }
 
-    contentItem: Row {
+    contentItem: RowLayout {
         id: contentColumn
         spacing: 12 * control.themeGlobalScale
         Rectangle {
-            width: 40 * control.themeGlobalScale; height: width
+            Layout.preferredWidth: 40 * control.themeGlobalScale
+            Layout.preferredHeight: 40 * control.themeGlobalScale
+            Layout.alignment: Qt.AlignVCenter
             radius: control.tone === "error" ? MeoTheme.shapeMedium : width / 2
             color: Qt.rgba(control.contentColor.r, control.contentColor.g, control.contentColor.b, 0.10)
-            anchors.verticalCenter: parent.verticalCenter
             MeoIcon { anchors.centerIn: parent; icon: control.icon; size: 22; color: control.contentColor }
             Behavior on radius {
                 enabled: !MeoTheme.reduceMotion
                 NumberAnimation { duration: MeoTheme.motionDurationMedium1; easing.type: Easing.BezierSpline; easing.bezierCurve: MeoTheme.motionEasingEmphasized }
             }
         }
-        Column {
-            width: parent.width - 52 * control.themeGlobalScale - actions.implicitWidth
-            anchors.verticalCenter: parent.verticalCenter
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
             spacing: 2 * control.themeGlobalScale
-            Text { width: parent.width; visible: control.title.length > 0; text: control.title; font.family: MeoTheme.typefacePlain; font.pixelSize: 16 * MeoTheme.textScale; font.weight: Font.DemiBold; color: control.contentColor; wrapMode: Text.WordWrap }
-            Text { width: parent.width; visible: control.text.length > 0; text: control.text; font.family: MeoTheme.typefacePlain; font.pixelSize: 14 * MeoTheme.textScale; color: control.contentColor; opacity: 0.84; wrapMode: Text.WordWrap }
+            Text { Layout.fillWidth: true; visible: control.title.length > 0; text: control.title; font.family: MeoTheme.typefacePlain; font.pixelSize: 16 * MeoTheme.textScale; font.weight: Font.DemiBold; color: control.contentColor; wrapMode: Text.WordWrap }
+            Text { Layout.fillWidth: true; visible: control.text.length > 0; text: control.text; font.family: MeoTheme.typefacePlain; font.pixelSize: 14 * MeoTheme.textScale; color: control.contentColor; opacity: 0.84; wrapMode: Text.WordWrap }
         }
         Row {
             id: actions
             spacing: 4 * control.themeGlobalScale
-            anchors.verticalCenter: parent.verticalCenter
+            Layout.alignment: Qt.AlignVCenter
             MeoButton { objectName: "meoBannerCancel"; text: control.cancelText; type: "text"; visible: text.length > 0; onClicked: control.cancelled() }
             MeoButton { objectName: "meoBannerConfirm"; text: control.confirmText; type: "text"; visible: text.length > 0; onClicked: control.confirmed() }
         }
