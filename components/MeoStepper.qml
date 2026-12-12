@@ -87,14 +87,14 @@ Control {
                     Rectangle {
                         visible: index < control.stepCount - 1
                         x: parent.width / 2
-                        y: touchTarget.y + touchTarget.height / 2 - height / 2
+                        y: horizontalTouchTarget.y + horizontalTouchTarget.height / 2 - height / 2
                         width: parent.width
                         height: Math.max(1, control.themeGlobalScale)
                         color: horizontalStep.completed ? MeoTheme.primary : MeoTheme.outlineVariant
                     }
 
                     Item {
-                        id: touchTarget
+                        id: horizontalTouchTarget
                         width: 48 * control.themeGlobalScale
                         height: width
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -112,14 +112,14 @@ Control {
                         Keys.onSpacePressed: activate()
 
                         HoverHandler { id: horizontalHover; enabled: horizontalStep.canActivate }
-                        TapHandler { id: horizontalTap; enabled: horizontalStep.canActivate; onTapped: touchTarget.activate() }
+                        TapHandler { id: horizontalTap; enabled: horizontalStep.canActivate; onTapped: horizontalTouchTarget.activate() }
 
                         MeoStateLayer {
                             anchors.fill: parent
                             radius: width / 2
                             color: MeoTheme.primary
                             hovered: horizontalHover.hovered
-                            focused: touchTarget.activeFocus
+                            focused: horizontalTouchTarget.activeFocus
                             pressed: horizontalTap.pressed
                         }
 
@@ -156,7 +156,7 @@ Control {
                     }
 
                     MeoText {
-                        anchors.top: touchTarget.bottom
+                        anchors.top: horizontalTouchTarget.bottom
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: Math.max(0, parent.width - 8 * control.themeGlobalScale)
                         text: control.stepLabel(index)
@@ -190,15 +190,15 @@ Control {
 
                     Rectangle {
                         visible: index < control.stepCount - 1
-                        x: touchTarget.x + touchTarget.width / 2 - width / 2
-                        y: touchTarget.y + touchTarget.height / 2
+                        x: verticalTouchTarget.x + verticalTouchTarget.width / 2 - width / 2
+                        y: verticalTouchTarget.y + verticalTouchTarget.height / 2
                         width: Math.max(1, control.themeGlobalScale)
                         height: parent.height
                         color: verticalStep.completed ? MeoTheme.primary : MeoTheme.outlineVariant
                     }
 
                     Item {
-                        id: touchTarget
+                        id: verticalTouchTarget
                         width: 48 * control.themeGlobalScale
                         height: width
                         anchors.left: parent.left
@@ -216,14 +216,14 @@ Control {
                         Keys.onSpacePressed: activate()
 
                         HoverHandler { id: verticalHover; enabled: verticalStep.canActivate }
-                        TapHandler { id: verticalTap; enabled: verticalStep.canActivate; onTapped: touchTarget.activate() }
+                        TapHandler { id: verticalTap; enabled: verticalStep.canActivate; onTapped: verticalTouchTarget.activate() }
 
                         MeoStateLayer {
                             anchors.fill: parent
                             radius: width / 2
                             color: MeoTheme.primary
                             hovered: verticalHover.hovered
-                            focused: touchTarget.activeFocus
+                            focused: verticalTouchTarget.activeFocus
                             pressed: verticalTap.pressed
                         }
 
@@ -260,7 +260,7 @@ Control {
                     }
 
                     MeoText {
-                        anchors.left: touchTarget.right
+                        anchors.left: verticalTouchTarget.right
                         anchors.leftMargin: 8 * control.themeGlobalScale
                         anchors.right: parent.right
                         anchors.rightMargin: 8 * control.themeGlobalScale

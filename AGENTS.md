@@ -60,6 +60,12 @@ Keep maintained code contracts in `docs/`; project records belong under `$MEO_DO
 
 Preserve unrelated dirty work and avoid destructive cleanup.
 
+## Quality standards (concise)
+
+- **Code & resource reliability**: Compilation does not prove correctness. Check C++/Qt/QML object lifetimes, binding loops, invisible-item update leaks, duplicate signal/slot connections, timers, and repeated create -> use -> destroy -> recreate lifecycles. Use ASan/UBSan (`-fsanitize=address,undefined`) in debug/test builds only, never in Release.
+- **UI/UX & accessibility**: Follow MeoUI / Material Design 3; prioritize intuitive interaction over decoration. Enforce consistency, state visibility, action feedback, clear affordance/navigation, error prevention/recovery, keyboard focus/navigation, screen-reader semantics, and contrast; support loading, empty, success, and error states.
+- **Verification & reporting**: Run relevant static checks (`qmllint`, `clang-tidy`, design-system scripts), CTest, and visual/Showcase checks when public visuals change—never hiding warnings or failures. Report changes, checks executed (pass/fail), resource/a11y risks, and remaining gaps.
+
 ## MeoArch documentation map
 
 - Docs site: https://meoarch.org/docs/ (MeoUI specification: app shell, settings pattern, page types, dynamic color, API lifecycle, localization). Agent entry points: https://meoarch.org/llms.txt and https://meoarch.org/docs/meoui/for-agents.md. The canonical source is the MeoUI repository `docs/`; if they disagree, the repository wins.

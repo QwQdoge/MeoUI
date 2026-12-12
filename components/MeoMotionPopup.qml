@@ -64,6 +64,16 @@ Popup {
     readonly property bool isBottomSheet: presentation === MeoMotionPopup.BottomSheet
     readonly property bool isSideSheet: presentation === MeoMotionPopup.SideSheet
     readonly property bool isFullScreen: presentation === MeoMotionPopup.FullScreen
+    readonly property real popupElevation: isFullScreen ? 0
+                                         : isMenu ? MeoTheme.elevationLevel2
+                                         : isSideSheet ? MeoTheme.elevationLevel1
+                                         : MeoTheme.elevationLevel3
+    // When hosted in a native Popup.Window, reserve a transparent outer margin
+    // >= shadow blur + offset so MeoElevationShadow never clips to a square edge.
+    readonly property real shadowMargin: (popupType === Popup.Window && !isFullScreen && popupElevation > 0)
+                                       ? Math.ceil(32 * MeoTheme.elevationShadowBlur(popupElevation)
+                                                   + Math.abs(MeoTheme.elevationShadowOffset(popupElevation)))
+                                       : 0
     readonly property string effectivePlacement: placement === "auto"
                                                 ? _resolvedPlacement : placement
     // Effects and travel stay on semantic Bezier tokens; the scale reveal
@@ -260,6 +270,7 @@ Popup {
 
     modal: !isMenu
     focus: true
+    padding: shadowMargin
     closePolicy: hasOpenTransientSurface ? Popup.CloseOnEscape : defaultClosePolicy
     transformOrigin: isSideSheet ? Item.Right
                                  : isBottomSheet ? Item.Bottom
@@ -355,10 +366,7 @@ Popup {
         // rectangles that only imitated a shadow.
         MeoElevationShadow {
             target: popupSurface
-            elevation: control.isFullScreen ? 0
-                       : control.isMenu ? MeoTheme.elevationLevel2
-                       : control.isSideSheet ? MeoTheme.elevationLevel1
-                       : MeoTheme.elevationLevel3
+            elevation: control.popupElevation
             radius: popupSurface.radius
             color: popupSurface.color
         }
@@ -366,6 +374,7 @@ Popup {
         Rectangle {
             id: popupSurface
             anchors.fill: parent
+            anchors.margins: control.shadowMargin
             radius: control.surfaceRadius
             color: control.surfaceColor
             border.width: control.isFullScreen ? 0 : MeoTheme.strokeWidthThin

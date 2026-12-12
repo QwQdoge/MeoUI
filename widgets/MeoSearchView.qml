@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import MeoUI
 
 // M3 Expressive search view. It keeps the established Popup API while adding
@@ -31,18 +32,22 @@ Popup {
     readonly property real containerRadius: docked ? MeoTheme.windowRadius : 0
     readonly property Component effectiveContent: content
     readonly property bool reducedMotion: MeoTheme.reduceMotion
+    readonly property real shadowMargin: (popupType === Popup.Window && docked)
+                                       ? Math.ceil(32 * MeoTheme.elevationShadowBlur(MeoTheme.elevationLevel3)
+                                                   + Math.abs(MeoTheme.elevationShadowOffset(MeoTheme.elevationLevel3)))
+                                       : 0
 
-    width: docked
+    width: (docked
            ? Math.min(dockedWidth, Math.max(280 * themeGlobalScale,
                                              (parent ? parent.width : dockedWidth) - edgeMargin * 2))
-           : (parent ? parent.width : 360 * themeGlobalScale)
-    height: docked
+           : (parent ? parent.width : 360 * themeGlobalScale)) + 2 * shadowMargin
+    height: (docked
             ? Math.min(dockedHeight, Math.max(240 * themeGlobalScale,
                                                (parent ? parent.height : dockedHeight) - edgeMargin * 2))
-            : (parent ? parent.height : 600 * themeGlobalScale)
-    x: docked ? Math.max(edgeMargin, ((parent ? parent.width : width) - width) / 2) : 0
-    y: docked ? Math.max(edgeMargin, ((parent ? parent.height : height) - height) / 2) : 0
-    padding: 0
+            : (parent ? parent.height : 600 * themeGlobalScale)) + 2 * shadowMargin
+    x: docked ? Math.max(edgeMargin - shadowMargin, ((parent ? parent.width : width) - width) / 2) : 0
+    y: docked ? Math.max(edgeMargin - shadowMargin, ((parent ? parent.height : height) - height) / 2) : 0
+    padding: shadowMargin
     modal: !docked
     dim: !docked
     focus: true
@@ -50,10 +55,23 @@ Popup {
 
     onOpened: searchBar.forceSearchFocus()
 
-    background: Rectangle {
-        color: control.docked ? control.themeSurfaceContainer : control.themeSurface
-        radius: control.containerRadius
-        clip: true
+    background: Item {
+        clip: false
+
+        MeoElevationShadow {
+            target: searchSurface
+            elevation: control.docked ? MeoTheme.elevationLevel3 : 0
+            radius: searchSurface.radius
+            color: searchSurface.color
+        }
+
+        Rectangle {
+            id: searchSurface
+            anchors.fill: parent
+            anchors.margins: control.shadowMargin
+            color: control.docked ? control.themeSurfaceContainer : control.themeSurface
+            radius: control.containerRadius
+        }
     }
 
     contentItem: Column {
@@ -107,7 +125,15 @@ Popup {
                              - (control.containedStyle ? 16 * control.themeGlobalScale : 0))
             color: control.containedStyle ? control.themeSurfaceContainerHigh : "transparent"
             radius: control.containedStyle ? MeoTheme.windowRadius : 0
-            clip: true
+            layer.enabled: control.visible && control.containedStyle && radius > 0
+            layer.effect: MultiEffect {
+                maskEnabled: true
+                maskSource: Rectangle {
+                    width: resultsSurface.width
+                    height: resultsSurface.height
+                    radius: resultsSurface.radius
+                }
+            }
 
             Column {
                 anchors.fill: parent

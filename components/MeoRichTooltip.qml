@@ -66,7 +66,6 @@ Popup {
             visible: control.image !== "" || control.icon !== ""
             color: control.themeSurfaceContainer
             radius: shapeBg.radius
-            clip: true
 
             Image {
                 anchors.fill: parent
