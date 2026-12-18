@@ -123,7 +123,18 @@ MeoMotionPopup {
             return separatorHeight
         if (itemType(item) === "label")
             return 32 * themeGlobalScale
+        if (itemType(item) === "actionRow")
+            return 48 * themeGlobalScale
         return itemSupportingText(item) === "" ? itemHeight : supportingItemHeight
+    }
+
+    function itemHasGroupNeighbor(index, delta) {
+        if (!isContextMenu)
+            return false
+        const neighbor = modelItem(model, index + delta)
+        if (!neighbor)
+            return false
+        return itemType(neighbor) === "item"
     }
 
     function menuContentHeight(items) {
@@ -315,13 +326,15 @@ MeoMotionPopup {
                 property bool selectable: control.itemIsSelectable(modelData)
                 sourceComponent: control.itemType(modelData) === "separator" ? separatorComponent
                                  : control.itemType(modelData) === "label" ? labelComponent
-                                                                           : itemComponent
+                                 : control.itemType(modelData) === "actionRow" ? actionRowComponent
+                                                                               : itemComponent
 
                 Component {
                     id: separatorComponent
                     Item {
                         width: contentColumn.width
-                        height: control.separatorHeight
+                        height: control.isContextMenu ? Math.max(control.separatorHeight, 10 * control.themeGlobalScale)
+                                                      : control.separatorHeight
                         MeoDivider {
                             anchors.left: parent.left
                             anchors.right: parent.right
@@ -329,7 +342,50 @@ MeoMotionPopup {
                             anchors.leftMargin: control.menuHorizontalInset + 8 * control.themeGlobalScale
                             anchors.rightMargin: control.menuHorizontalInset + 8 * control.themeGlobalScale
                             color: control.themeOutlineVariant
-                            visible: !control.isContextMenu
+                            opacity: control.isContextMenu ? 0.55 : 1.0
+                        }
+                    }
+                }
+
+                Component {
+                    id: actionRowComponent
+                    Item {
+                        id: quickRow
+                        width: contentColumn.width
+                        height: 48 * control.themeGlobalScale
+                        readonly property var rowActions: (modelData && Array.isArray(modelData.actions)) ? modelData.actions : []
+
+                        Rectangle {
+                            anchors.fill: parent
+                            anchors.leftMargin: control.menuHorizontalInset
+                            anchors.rightMargin: control.menuHorizontalInset
+                            radius: control.itemCornerRadius
+                            color: control.isContextMenu ? control.themeSurfaceContainerHigh : "transparent"
+
+                            Row {
+                                anchors.fill: parent
+                                anchors.leftMargin: 6 * control.themeGlobalScale
+                                anchors.rightMargin: 6 * control.themeGlobalScale
+                                spacing: 4 * control.themeGlobalScale
+
+                                Repeater {
+                                    model: quickRow.rowActions
+                                    delegate: MeoIconButton {
+                                        required property var modelData
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        icon.name: String((modelData && modelData.icon) || "")
+                                        toolTipText: String((modelData && (modelData.label || modelData.text)) || "")
+                                        Accessible.name: toolTipText
+                                        enabled: !modelData || modelData.enabled !== false
+                                        type: "standard"
+                                        onClicked: {
+                                            if (modelData && typeof modelData.action === "function")
+                                                modelData.action()
+                                            control.close()
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -406,11 +462,18 @@ MeoMotionPopup {
 
                         Rectangle {
                             id: rowSurface
+                            readonly property bool hasAbove: control.itemHasGroupNeighbor(index, -1)
+                            readonly property bool hasBelow: control.itemHasGroupNeighbor(index, 1)
+                            readonly property real outerCorner: optionRow.selected ? control.selectedItemCornerRadius
+                                                                                   : control.itemCornerRadius
+                            readonly property real innerCorner: MeoTheme.shapeExtraSmall
                             anchors.fill: parent
                             anchors.leftMargin: control.menuHorizontalInset
                             anchors.rightMargin: control.menuHorizontalInset
-                            radius: optionRow.selected ? control.selectedItemCornerRadius
-                                                       : control.itemCornerRadius
+                            topLeftRadius: hasAbove ? innerCorner : outerCorner
+                            topRightRadius: hasAbove ? innerCorner : outerCorner
+                            bottomLeftRadius: hasBelow ? innerCorner : outerCorner
+                            bottomRightRadius: hasBelow ? innerCorner : outerCorner
                             color: control.rowContainerColor(modelData)
                             border.width: optionRow.activeFocus ? Math.max(2 * control.themeGlobalScale, 1) : 0
                             border.color: control.themeSecondary
@@ -428,7 +491,10 @@ MeoMotionPopup {
                                 focusRingEnabled: false
                                 pressX: itemPointer.mouseX
                                 pressY: itemPointer.mouseY
-                                radius: rowSurface.radius
+                                topLeftRadius: rowSurface.topLeftRadius
+                                topRightRadius: rowSurface.topRightRadius
+                                bottomLeftRadius: rowSurface.bottomLeftRadius
+                                bottomRightRadius: rowSurface.bottomRightRadius
                                 color: optionRow.contentColor
                             }
                         }
