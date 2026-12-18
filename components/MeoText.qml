@@ -37,4 +37,13 @@ Text {
     lineHeightMode: Text.FixedHeight
     lineHeight: typeToken.lineHeight ? typeToken.lineHeight * themeGlobalScale * themeFontScale * fontScaleOverride : font.pixelSize * 1.2
     verticalAlignment: Text.AlignVCenter
+
+    Behavior on color {
+        enabled: typeof MeoTheme !== "undefined" && !MeoTheme.reduceMotion
+        ColorAnimation {
+            duration: typeof MeoTheme !== "undefined" ? MeoTheme.motionDurationState : 150
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: typeof MeoTheme !== "undefined" ? MeoTheme.motionEasingStandard : [0.2, 0.0, 0.0, 1.0, 1.0, 1.0]
+        }
+    }
 }

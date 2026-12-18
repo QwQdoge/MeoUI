@@ -117,6 +117,15 @@ Rectangle {
     implicitHeight: 720 * MeoTheme.globalScale
     color: MeoTheme.blurTint(MeoTheme.surfaceContainerLow, 0.72)
 
+    Behavior on color {
+        enabled: !MeoTheme.reduceMotion
+        ColorAnimation {
+            duration: MeoTheme.motionDurationState
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: MeoTheme.motionEasingStandard
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.leftMargin: control.contentInset

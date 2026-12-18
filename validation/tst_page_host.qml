@@ -69,6 +69,43 @@ Item {
             compare(pageHost.loadingMinimumVisibleDuration, 0)
             compare(pageHost.loading, false)
             compare(pageHost.loadingFeedbackVisible, false)
+
+            // Providing a custom skeleton placeholder must still honor the
+            // anti-flash delay instead of strobing at 0ms.
+            pageHost.loadingPlaceholder = alphaPage
+            compare(pageHost.loadingDelay, MeoTheme.loadingFeedbackDelay)
+            pageHost.loadingPlaceholder = null
+        }
+
+        function test_lruCacheReusesAndBoundsUrlPages() {
+            const pageUrl = Qt.resolvedUrl("../components/MeoDivider.qml")
+            rapidPageHost.cachePages = true
+            rapidPageHost.maxCachedPages = 2
+            MeoTheme.reduceMotion = true
+
+            rapidPageHost.showPage(pageUrl, {}, 1, "route-a")
+            tryCompare(rapidPageHost, "currentPageKey", "route-a")
+            const firstInstance = rapidPageHost.currentItem
+            verify(firstInstance !== null)
+            compare(rapidPageHost.cachedPageCount, 1)
+
+            rapidPageHost.showPage(pageUrl, {}, 1, "route-b")
+            tryCompare(rapidPageHost, "currentPageKey", "route-b")
+            compare(rapidPageHost.cachedPageCount, 2)
+
+            // Revisiting route-a hits the LRU cache and preserves the exact item instance.
+            rapidPageHost.showPage(pageUrl, {}, -1, "route-a")
+            tryCompare(rapidPageHost, "currentPageKey", "route-a")
+            compare(rapidPageHost.currentItem, firstInstance)
+            compare(rapidPageHost.cachedPageCount, 2)
+
+            // Visiting a third route evicts the least-recently-used route ("route-b").
+            rapidPageHost.showPage(pageUrl, {}, 1, "route-c")
+            tryCompare(rapidPageHost, "currentPageKey", "route-c")
+            compare(rapidPageHost.cachedPageCount, 2)
+
+            rapidPageHost.clearCache()
+            compare(rapidPageHost.cachedPageCount, 0)
         }
 
         function test_motionScaleAndReduceMotionStayCentralized() {
