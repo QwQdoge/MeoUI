@@ -94,7 +94,7 @@ Control {
     property bool multiSelect: false
     property var selectedIndices: []
     property string dropdownLabel: ""
-    property string dropdownType: "outlined"
+    property string dropdownType: "filled"
     property string segmentedSize: "s"
 
     // Progress data. Progress follows MeoProgressBar's 0.0–1.0 convention.
