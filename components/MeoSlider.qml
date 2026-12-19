@@ -26,14 +26,12 @@ Control {
         return lower <= 0 && upper >= 0 ? 0 : (from + to) / 2
     }
 
-    // Visual variants
+    // Visual variants: default to M3 Expressive split geometry at size "s"
+    // so every slider across Settings and apps matches MeoSettingsRow.
     property bool isThick: false
     property bool wavy: false
-    property bool expressive: false
-    // Expressive motion and split geometry must not silently make the control
-    // forty dp thick.  XS is the Android/Pixel default; callers opt into the
-    // larger expressive sizes explicitly.
-    property string size: "xs" // "xs" | "s" | "m" | "l" | "xl"
+    property bool expressive: true
+    property string size: "s" // "xs" | "s" | "m" | "l" | "xl"
     property string trackStyle: expressive ? "split" : "standard" // "standard" | "split"
     property bool endStopEnabled: expressive || effectiveTrackStyle === "split"
     property bool animateExternalChanges: true

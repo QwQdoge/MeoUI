@@ -72,7 +72,7 @@ Rules:
 | On/off that is applied on Save, or one of several independent options | `MeoCheckbox` (supports `indeterminate` for "some") |
 | One of 2–5 visible options | `MeoRadioButton` group or `MeoSegmentedButtons` |
 | One of many | `MeoExposedDropdown` |
-| A number in a range | `MeoSlider` (continuous), `MeoSteppedSlider` (steps), `MeoRangeSlider` |
+| A number in a range | `MeoSlider` (continuous, defaults to Expressive split `size: "s"`), `MeoSteppedSlider` (steps), `MeoRangeSlider` |
 | A rating the user gives | `MeoRatingBar` |
 | Tags the user adds | input chips (`MeoInputChip`) |
 | Filters | `MeoFilterChip` in a `MeoFilterGroup` |
