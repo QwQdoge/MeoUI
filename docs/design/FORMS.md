@@ -59,9 +59,9 @@ Rules:
 - `MeoTextArea` for multi-line, with a counter when limited.
 - Number input: `MeoSpinBox`. Dates: `MeoDateInput`/`MeoDatePicker`; time:
   `MeoTimeInput`/`MeoTimePicker`; color: `MeoColorField`; choice from a long
-  list: `MeoExposedDropdown` (defaults to `filled`, matching `MeoTextField` and
-  embedded `MeoSettingsRow` dropdowns so one page never mixes filled and
-  outlined dropdown chrome).
+  list: `MeoExposedDropdown` (defaults to `outlined`, matching embedded
+  `MeoSettingsRow` dropdowns so standalone and in-row dropdowns share one
+  clean outlined pill treatment across a page).
 - Secrets use `isPassword`; never log or persist them (keyring only).
 
 ## 3. Choosing a selection control

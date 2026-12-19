@@ -10,9 +10,10 @@ text—without copying another product's branding, wording, or layout.
 
 - `MeoSettingsRow` is a 72dp+ semantic row with a 40dp dynamic tonal icon
   container. Its trailing kind is explicit: `navigation`, `status`, `choice`,
-  `toggle`, `action`, `dropdown`, or `none`. Embedded `dropdown` rows default
-  to `MeoExposedDropdown` `type: "filled"` so standalone and in-row dropdowns
-  share one consistent visual treatment across Settings pages.
+  `toggle`, `action`, `dropdown`, or `none`. Both standalone
+  `MeoExposedDropdown` controls and embedded `dropdown` rows default to
+  `type: "outlined"` so every dropdown on a Settings page shares one clean,
+  consistent visual treatment.
 - `MeoSegmentedList` is the single connected-surface engine. `MeoGroupedList`
   and `MeoSettingsGroup` preserve their public APIs as adapters over it; they
   must not duplicate container, separator, or row-position geometry.

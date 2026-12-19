@@ -16,7 +16,7 @@ Control {
     property var currentValue
     property bool isError: false
     property string errorText: ""
-    property string type: "filled"
+    property string type: "outlined"
 
     signal selected(int index, string value)
 

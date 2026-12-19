@@ -84,7 +84,7 @@ MeoSegmentedList {
             multiSelect: item.multiSelect === true
             selectedIndices: item.selectedIndices || []
             dropdownLabel: item.dropdownLabel || ""
-            dropdownType: item.dropdownType || "filled"
+            dropdownType: item.dropdownType || "outlined"
             segmentedSize: item.segmentedSize || "s"
             progress: row.isProgress && item.progress !== undefined ? Number(item.progress) : 0
             progressIndeterminate: item.progressIndeterminate === true
