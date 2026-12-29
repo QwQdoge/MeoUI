@@ -118,7 +118,6 @@ Control {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             maximumLineCount: 2
-            lineHeight: 1.15
             elide: Text.ElideRight
         }
     }
