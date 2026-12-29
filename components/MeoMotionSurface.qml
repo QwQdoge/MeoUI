@@ -37,13 +37,9 @@ Item {
                        : surfaceStyle === "tonal" ? MeoTheme.surfaceContainer
                        : color
         const opacity = surfaceStyle === "translucent"
-                        ? MeoTheme.surfaceAlpha(Math.max(0.15, Math.min(1.0, surfaceOpacity)))
-                        : (semantic.a < 0.999 ? semantic.a : 1.0)
+                        ? MeoTheme.surfaceAlpha(Math.max(0.7, Math.min(1, surfaceOpacity))) : 1
         return Qt.rgba(semantic.r, semantic.g, semantic.b, opacity)
     }
-    readonly property color glassBorderColor: MeoTheme.isDarkMode
-                                              ? Qt.rgba(1, 1, 1, 0.14)
-                                              : Qt.rgba(1, 1, 1, 0.48)
 
     function reveal(direction) {
         entranceDirection = direction === 0 ? 1 : direction
@@ -120,14 +116,11 @@ Item {
         anchors.fill: parent
         radius: control.radius
         color: control.resolvedColor
-        border.width: (control.showOutline || control.surfaceStyle === "translucent")
-                      ? MeoTheme.strokeWidthThin : 0
-        border.color: control.surfaceStyle === "translucent"
-                      ? control.glassBorderColor
-                      : (control.showOutline
-                         ? Qt.rgba(MeoTheme.outline.r, MeoTheme.outline.g,
-                                   MeoTheme.outline.b, 0.16)
-                         : "transparent")
+        border.width: control.showOutline ? MeoTheme.strokeWidthThin : 0
+        border.color: control.showOutline
+                      ? Qt.rgba(MeoTheme.outline.r, MeoTheme.outline.g,
+                                MeoTheme.outline.b, 0.16)
+                      : "transparent"
         Behavior on radius { NumberAnimation { duration: MeoTheme.motionDurationMedium1; easing.type: Easing.BezierSpline; easing.bezierCurve: MeoTheme.motionEasingEmphasized } }
         Behavior on color {
             ColorAnimation {
