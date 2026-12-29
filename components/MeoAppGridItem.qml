@@ -21,8 +21,8 @@ Control {
     // supplies the 104-DIP row pitch and any responsive horizontal spacing;
     // keeping the visual tile separate prevents the hit target from changing
     // the reference geometry.
-    readonly property real tileWidth: (compact ? 72 : 80) * uiScale
-    readonly property real tileHeight: (compact ? 80 : 88) * uiScale
+    readonly property real tileWidth: (compact ? 76 : 92) * uiScale
+    readonly property real tileHeight: (compact ? 84 : 96) * uiScale
 
     implicitWidth: tileWidth
     implicitHeight: tileHeight
@@ -41,6 +41,25 @@ Control {
         if (enabled)
             triggered()
     }
+
+    MeoInteractionMotion {
+        id: tileMotion
+        hovered: control.hovered
+        pressed: pointer.pressed
+        active: control.selected
+        motionProfile: "pixel"
+        speed: "fast"
+    }
+
+    transform: [
+        Translate { y: tileMotion.resolvedOffsetY },
+        Scale {
+            origin.x: control.width / 2
+            origin.y: control.height / 2
+            xScale: tileMotion.resolvedScale
+            yScale: tileMotion.resolvedScale
+        }
+    ]
 
     background: Item {
         Rectangle {
@@ -90,12 +109,16 @@ Control {
         }
 
         MeoText {
-            width: parent.width
+            width: parent.width - MeoTheme.space8
+            anchors.horizontalCenter: parent.horizontalCenter
             text: control.title
             typeRole: "label"
             typeSize: "small"
             color: control.selected ? MeoTheme.contentOnSecondaryContainer : MeoTheme.contentOnSurface
             horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            maximumLineCount: 2
+            lineHeight: 1.15
             elide: Text.ElideRight
         }
     }
