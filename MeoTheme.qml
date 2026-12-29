@@ -766,6 +766,13 @@ QtObject {
     readonly property real cardRadius: metricToken("cardRadius", 20) * globalScale * cornerScale
     readonly property real dialogRadius: metricToken("dialogRadius", 28) * globalScale * cornerScale
     readonly property real windowRadius: metricToken("windowRadius", 16) * globalScale * cornerScale
+
+    // Derives a mathematically concentric inner corner radius from an outer
+    // container radius and padding inset: R_inner = max(floor, R_outer - inset).
+    function concentricRadius(outerRadius, inset, minRadius) {
+        const floor = minRadius !== undefined ? minRadius : shapeExtraSmall
+        return Math.max(floor, outerRadius - inset)
+    }
     readonly property real focusRingWidth: (metricToken("focusRingWidth", 2) + (highContrast ? 1 : 0)) * globalScale
 
     readonly property real iconButtonSizeXS: metricToken("iconButtonSizeXS", 32) * globalScale

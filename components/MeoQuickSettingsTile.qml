@@ -289,14 +289,14 @@ Control {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             height: control.visualHeight
-            anchors.leftMargin: MeoTheme.space12
+            anchors.leftMargin: MeoTheme.space8
             anchors.rightMargin: (control.detailsEnabled && !control.editMode)
-                                 ? 56 * MeoTheme.globalScale
+                                 ? 40 * MeoTheme.globalScale
                                  : MeoTheme.space12
-            spacing: MeoTheme.space12
+            spacing: MeoTheme.space8
 
             Rectangle {
-                Layout.preferredWidth: 56 * MeoTheme.globalScale
+                Layout.preferredWidth: 48 * MeoTheme.globalScale
                 Layout.preferredHeight: width
                 radius: width / 2 // fallback hit geometry; the visual is the morph below
                 color: "transparent"
@@ -304,7 +304,7 @@ Control {
                 MeoShape {
                     anchors.fill: parent
                     type: "round"
-                    radius: MeoTheme.shapeMedium
+                    radius: MeoTheme.concentricRadius(cornerMotion.value, MeoTheme.space8, MeoTheme.shapeSmall)
                     color: control.visualActive
                            ? Qt.rgba(control.activeContentColor.r, control.activeContentColor.g, control.activeContentColor.b, 0.16)
                            : MeoTheme.surfaceContainerHigh
