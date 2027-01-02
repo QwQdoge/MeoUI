@@ -564,6 +564,7 @@ MeoMotionPopup {
                                 layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
 
                                 MeoText {
+                                    anchors.verticalCenter: parent.verticalCenter
                                     text: control.itemShortcut(modelData)
                                     typeRole: "label"
                                     typeSize: "small"
@@ -869,6 +870,7 @@ MeoMotionPopup {
                             spacing: 8 * control.themeGlobalScale
                             visible: control.itemShortcut(modelData) !== "" || !!modelData.trailingIcon
                             MeoText {
+                                anchors.verticalCenter: parent.verticalCenter
                                 text: control.itemShortcut(modelData)
                                 typeRole: "label"
                                 typeSize: "small"

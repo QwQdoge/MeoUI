@@ -83,6 +83,7 @@ Control {
                         spacing: 4 * control.themeGlobalScale
 
                         MeoIcon {
+                            anchors.verticalCenter: parent.verticalCenter
                             icon: modelData.icon || ""
                             visible: icon !== ""
                             size: 18 * control.themeGlobalScale
@@ -92,6 +93,7 @@ Control {
                         }
 
                         Text {
+                            anchors.verticalCenter: parent.verticalCenter
                             text: modelData.label
                             textFormat: Text.PlainText
                             font.family: MeoTheme.typefacePlain

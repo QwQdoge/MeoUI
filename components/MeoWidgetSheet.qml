@@ -896,6 +896,7 @@ FocusScope {
                                                                    : MeoTheme.primary
                                                         }
                                                         MeoText {
+                                                            anchors.verticalCenter: parent.verticalCenter
                                                             text: qsTr("System overview")
                                                             typeRole: "title"
                                                             typeSize: "small"
@@ -916,6 +917,7 @@ FocusScope {
                                                             Row {
                                                                 width: parent.width
                                                                 MeoText {
+                                                                    anchors.verticalCenter: parent.verticalCenter
                                                                     width: parent.width - valueText.implicitWidth
                                                                     text: systemMetric.modelData.label
                                                                     typeRole: "label"

@@ -181,6 +181,7 @@ Control {
                         color: control.contentColor
                     }
                     Text {
+                        anchors.verticalCenter: parent.verticalCenter
                         text: control.text
                         font.family: MeoTheme.typefacePlain
                         font.pixelSize: control.labelFont.size * MeoTheme.fontScale * control.themeGlobalScale
